@@ -368,3 +368,11 @@ html body .art--row img{border-radius:22px;background:#E8ECF2}
 .v-social__card--wa .v-social__txt span,.v-social__card--wa .v-social__go,.v-social__card--wa:hover .v-social__go{color:rgba(0,11,46,.75)}
 @media (max-width:760px){.v-social__list{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.v-social__card,.v-social__go{transition:none}.v-social__card:hover{transform:none}}
+/* Footer: social icons */
+.v-foot__social{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;gap:.6rem}
+.v-foot__social a{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--cloud);
+  box-shadow:inset 0 0 0 1px var(--line-dark);transition:color .2s ease,box-shadow .2s ease,background .2s ease}
+.v-foot__social a:hover{color:var(--orange);box-shadow:inset 0 0 0 1px rgba(252,132,24,.6);background:rgba(252,132,24,.08)}
+.v-foot__social a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.v-foot__social svg{width:19px;height:19px}
+@media (prefers-reduced-motion:reduce){.v-foot__social a{transition:none}}
