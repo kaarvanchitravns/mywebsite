@@ -833,6 +833,7 @@ body{background:#FFFFFF}
 .luma__cta{display:block; margin:.9rem 1rem 1rem; text-align:center; text-decoration:none;
   font-weight:600; font-size:.93rem; padding:.72rem 1rem; border-radius:var(--r-sm);
   color:var(--navy-900); background:linear-gradient(180deg,#FFB65F,var(--orange) 58%,#E0760A)}
+.luma__alt{display:block; margin:-.4rem 1rem 1rem; text-align:center; font-size:.85rem; color:inherit; opacity:.75}
 @media (prefers-reduced-motion:reduce){ .luma__btn:hover{transform:none} .luma__panel{transition:none} }
 @media (max-width:520px){ .luma__label{display:none} .luma__btn{padding:.4rem} }
 .seg__cta{font-size:.88rem; white-space:nowrap; padding-inline:.7rem}
