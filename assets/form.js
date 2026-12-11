@@ -99,3 +99,12 @@
     });
   });
 })();
+
+
+// LUMA AI chat: loads the conversational assistant into the LUMA panel on every page.
+(function () {
+  var s = document.createElement("script");
+  s.src = "/assets/luma-chat.js";
+  s.defer = true;
+  document.head.appendChild(s);
+})();
