@@ -70,6 +70,8 @@ window.KaarvanLeadConfig = window.KaarvanLeadConfig || {
   form.onsubmit = function (e) { e.preventDefault(); sendMsg(input.value); };
 
   if (luma && lumaBody) {
+    // Drop LUMA's old "Message us on WhatsApp..." greeting line; the WhatsApp button below stays.
+    [].forEach.call(lumaBody.querySelectorAll(".luma__msg"), function (p) { if (/WhatsApp/i.test(p.textContent)) p.parentNode.removeChild(p); });
     var lc = document.createElement("style");
     lc.textContent = ".luma__panel{display:flex;flex-direction:column;max-height:min(560px,calc(100vh - 120px))}" +
       ".luma__body{overflow-y:auto;flex:1 1 auto;min-height:120px}" +
