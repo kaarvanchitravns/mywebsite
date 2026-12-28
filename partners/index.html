@@ -38,14 +38,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@700&family=Anek+Latin:wght@700&family=IBM+Plex+Sans+Devanagari:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Kalam&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/v2.css?v=20261130b">
-<link rel="stylesheet" href="../assets/v3.css?v=20261228">
+<link rel="stylesheet" href="../assets/v3.css?v=20261228j">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="v-nav" aria-label="Main">
   <div class="v-wrap v-nav__in">
-    <a class="v-nav__brand" href="../index.html"><img src="../assets/brand/logo-compact.png" alt="KAARVAN" width="640" height="331"></a>
-    <ul class="v-nav__links"><li><a href="../products/safar-khata/index.html">Safar Khata</a></li><li><a href="../index.html#price">Price</a></li><li><a href="../taxi-bill-format/index.html">Taxi bill format</a></li><li><a href="../products/gps/index.html">GPS</a></li><li><a href="../products/dashcam/index.html">Dashcam</a></li><li><a href="../about/index.html">About</a></li></ul>
+    <a class="v-nav__brand" href="../index.html"><img src="../assets/brand/logo-compact.webp" alt="KAARVAN" width="640" height="331"></a>
+    <ul class="v-nav__links"><li><a href="../products/safar-khata/index.html">Safar Khata</a></li><li><a href="../index.html#price">Price</a></li><li><a href="../index.html#promise">Our promise</a></li><li><a href="../products/gps/index.html">GPS</a></li><li><a href="../products/dashcam/index.html">Dashcam</a></li><li><a href="../products/fastag/index.html">FASTag</a></li></ul>
     <div class="v-nav__acts">
       <a class="k-wa" href="https://wa.me/918808288990?text=Namaste%20KAARVAN" target="_blank" rel="noopener">WhatsApp 88082 88990</a>
       <a class="k-lang" href="../hi/index.html" lang="hi" hreflang="hi">हिंदी</a>
@@ -74,7 +74,7 @@
       </figure>
       <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
         <h2 class="display">What a partner gets</h2>
-        <p>Dealers, fitment shops and channel partners help fleets get FASTag (issued by our partner bank) and KAARVAN devices, and run their stock, activations and commission from a portal of their own. Terms and commission are set per partner.</p>
+        <p>Dealers, fitment shops and channel partners help fleets get FASTag (issued by a partner bank), GPS and dashcams, and run their stock, activations and commission from a portal of their own. Terms and commission are set per partner.</p>
       </div>
       <div class="grid-items">
         <div class="grid-item">
@@ -163,7 +163,7 @@
     <div class="wrap enq-grid">
       <div class="enq-aside">
         <h2 class="display">Become a KAARVAN partner</h2>
-        <p>Tell us about your fleet and we'll come back with what fits, and what it costs.</p>
+        <p>Tell us about your shop or business. We will call you with the terms and the next step.</p>
         <div class="enq-contact">
           <div><a class="inline-link" href="mailto:sales@kaarvan.in">sales@kaarvan.in</a></div>
           <address>
@@ -173,32 +173,24 @@
           </address>
         </div>
       </div>
-      <form action="mailto:sales@kaarvan.in" method="post" enctype="text/plain" novalidate data-endpoint="https://formsubmit.co/ajax/sales@kaarvan.in" data-subject="KAARVAN enquiry">
+      <form action="mailto:sales@kaarvan.in" method="post" enctype="text/plain" novalidate data-endpoint="https://formsubmit.co/ajax/sales@kaarvan.in" data-subject="KAARVAN partner enquiry">
         <div class="field"><label for="f-name">Your name</label>
           <input id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="f-company">Company</label>
-          <input id="f-company" name="company" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="f-company">Shop or company name</label>
+          <input id="f-company" name="company" type="text" autocomplete="organization" required></div>
         <div class="field"><label for="f-mobile">Mobile</label>
           <input id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required></div>
-        <div class="field"><label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email"></div>
         <div class="field"><label for="f-city">City</label>
-          <input id="f-city" name="city" type="text" autocomplete="address-level2"></div>
-        <div class="field"><label for="f-state">State</label>
-          <input id="f-state" name="state" type="text" autocomplete="address-level1"></div>
-        <div class="field"><label for="f-fleet">Fleet size</label>
-          <select id="f-fleet" name="fleet_size">
+          <input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
+        <div class="field"><label for="f-sell">What do you do now</label>
+          <select id="f-sell" name="current_business">
             <option value="">Select</option>
-            <option>1&ndash;5 vehicles</option><option>6&ndash;20 vehicles</option>
-            <option>21&ndash;50 vehicles</option><option>51&ndash;200 vehicles</option>
-            <option>200+ vehicles</option>
+            <option>GPS or dashcam fitting</option><option>FASTag agent</option><option>Vehicle dealer or showroom</option><option>Workshop, tyres or spares</option><option>Transport business</option><option>Bank, insurer or finance</option><option>Something else</option>
           </select></div>
-        <div class="field"><label for="f-need">What do you need</label>
-          <select id="f-need" name="need">
+        <div class="field"><label for="f-count">Vehicles you handle in a month</label>
+          <select id="f-count" name="vehicles_per_month">
             <option value="">Select</option>
-            <option>Safar Khata and receipts</option><option>GPS tracking</option><option>AI Dashcam</option><option>FASTag</option>
-            <option>Dealer or fitment partnership</option>
-            <option>Not sure yet</option>
+            <option>Up to 25</option><option>26&ndash;100</option><option>101&ndash;500</option><option>More than 500</option>
           </select></div>
         <div class="field field--full"><label for="f-msg">Anything else we should know</label>
           <textarea id="f-msg" name="message" rows="4"></textarea></div>
@@ -213,7 +205,7 @@
 
   <div class="luma">
     <input type="checkbox" id="luma-open" class="luma__toggle" hidden>
-    <div class="luma__panel" role="dialog" aria-label="Chat with LUMA">
+    <div class="luma__panel" role="dialog" aria-label="Help from LUMA">
       <div class="luma__head">
         <span class="luma__ava luma__ava--sm"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <circle cx="32" cy="32" r="32" fill="#07237F"/>
@@ -260,14 +252,14 @@
   <circle cx="27" cy="33" r="1.6" fill="#241640"/><circle cx="37" cy="33" r="1.6" fill="#241640"/>
   <path d="M29.5 37.5c1.6 1.2 3.4 1.2 5 0" fill="none" stroke="#C98A63" stroke-width="1.5" stroke-linecap="round"/>
 </svg></span>
-      <span class="luma__label">Chat with LUMA</span>
+      <span class="luma__label">Need help?</span>
     </label>
   </div>
 <footer class="v-foot">
   <div class="v-wrap">
     <div class="v-foot__top">
       <div class="v-foot__brand">
-        <img src="../assets/brand/logo-dark.png" alt="KAARVAN" width="320" height="160">
+        <img src="../assets/brand/logo-dark.webp" alt="KAARVAN" width="320" height="160">
         <address class="v-foot__addr">Based in Alwar, Rajasthan.<br>We work online, across India.<br>WhatsApp +91 88082 88990</address>
         <a class="v-foot__mail" href="mailto:sales@kaarvan.in">sales@kaarvan.in</a>
         <ul class="v-foot__social" aria-label="KAARVAN on social media">
@@ -277,7 +269,7 @@
         </ul>
       </div>
       <div class="v-foot__col"><h2>Safar Khata</h2><a href="../products/safar-khata/index.html">How it works</a><a href="../index.html#price">Price</a><a href="../taxi-bill-format/index.html">Taxi bill format</a><a href="../index.html#check">Check a bill</a><a href="https://app.kaarvan.in/login">Sign in</a></div>
-      <div class="v-foot__col"><h2>Also from KAARVAN</h2><a href="../products/gps/index.html">GPS</a><a href="../products/dashcam/index.html">AI Dashcam</a><a href="../products/fastag/index.html">Toll Manager</a><a href="../toll-calculator/index.html">Toll calculator</a><a href="../products/index.html">All products</a></div>
+      <div class="v-foot__col"><h2>Also from KAARVAN</h2><a href="../products/gps/index.html">GPS</a><a href="../products/dashcam/index.html">AI Dashcam</a><a href="../products/fastag/index.html">FASTag</a><a href="../toll-calculator/index.html">Toll calculator</a><a href="../products/index.html">All products</a></div>
       <div class="v-foot__col"><h2>Company</h2><a href="../about/index.html">About</a><a href="../solutions/index.html">Who it is for</a><a href="../partners/index.html">Partners</a><a href="../milepost/index.html">Guides</a><a href="../contact/index.html">Contact</a></div>
     </div>
     <div class="v-foot__base">
