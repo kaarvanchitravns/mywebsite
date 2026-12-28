@@ -175,3 +175,4 @@ html body .k-check--in .v-btn--navy{background:var(--navy-800)!important;color:#
 .v-tag[class*="orange"]{color:#8F4300!important}
 .v-compare .gb-alert__h{font-size:13px}.v-compare .gb-alert__t{font-size:15px}
 .k-toast{margin-top:-14px}div.k-pic.k-prod__t{background:var(--orange)}
+.k-plans .k-price .k-amt b{line-height:.95}html:lang(hi) .k-plans .k-price .k-amt b{line-height:1.15;font-size:clamp(3.8rem,6.4vw,5.4rem)}
