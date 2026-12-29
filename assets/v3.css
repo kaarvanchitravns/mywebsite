@@ -186,3 +186,79 @@ html body .k-check--in .v-btn--navy{background:var(--navy-800)!important;color:#
 .k-one__b table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.k-one__b th{text-align:left;font-size:1.05rem;font-weight:500;color:var(--body);padding:0 0 12px}.k-one__b td{border-top:1px solid var(--rule);padding:14px 0;font:700 1.65rem/1.2 var(--font-serif)}.k-one__b th:last-child,.k-one__b td:last-child{text-align:right}
 .k-one__b p{margin:0;font-size:1.08rem;line-height:1.55;color:var(--body)}.k-one__b a{color:var(--navy-800);font-weight:600;text-underline-offset:3px}
 @media (max-width:480px){.k-one .v-btns .v-btn{width:100%}}
+/* one style on every page (audit, 28 Dec 2026): navy opening, white and pale-blue sections,
+   hairlines instead of boxes, one navy closing band. Looks only: no words change here. */
+main .v-wrap,html body main .wrap:not(.wrap--read){max-width:1200px;padding-inline:clamp(20px,4vw,32px)}
+/* dark middle sections become pale */
+main .v-dark,html body main section.dark:not(.phero),main :is(.v-mid,.v-navy),html body main section.mid:not(.phero){background:var(--soft)!important;color:var(--ink)!important}
+main :is(.v-dark,.v-mid,.v-navy) .v-h2,html body main .on-dark:not(.phero) h2.display,html body main .on-dark:not(.phero) h3{color:var(--ink)!important}
+main :is(.v-dark,.v-mid,.v-navy) .v-muted,html body main .on-dark:not(.phero) :is(.section-head p,.grid-item p,.step p,.note,.caps span),main .v-mid .v-stack p{color:var(--body)!important}
+main :is(.v-dark,.v-mid,.v-navy) .v-eyebrow{color:#8F4300!important}
+html body main .on-dark:not(.phero) .inline-link,main :is(.v-mid,.v-navy) a:not(.v-btn){color:var(--navy-800)!important}
+main .v-sec.v-dark{margin-top:clamp(3.25rem,6vw,5.5rem)!important}
+hr.road{display:none}
+/* boxes become hairline lists */
+main :is(.v-card,.v-hair>div),html body main .grid-item,html body main .on-dark .grid-item{background:none!important;border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important;padding:20px 0 26px!important}
+main .v-hair{background:none;border:0;border-radius:0;gap:0 clamp(24px,4vw,48px);overflow:visible}
+main .v-grid:has(>.v-card),html body main .grid-items{gap:0 clamp(24px,4vw,48px)}
+main .v-card__title,html body main .grid-item h3{font:700 clamp(1.3rem,1.2rem + .4vw,1.5rem)/1.2 var(--font-serif)!important;letter-spacing:-.01em!important;color:var(--ink)}
+main :is(.v-hair,.v-pairs,.v-seg__list) b{color:var(--ink);font-size:1.12rem;font-weight:600}
+main :is(.v-hair,.v-pairs,.v-seg__list) span,html body main .grid-item p,main .v-card__body{color:var(--body);font-size:1.08rem!important;line-height:1.55}
+main .v-hair p,main .v-pairs p,main .v-seg__list p{color:inherit}
+main .v-card__foot{font-size:1.08rem!important;font-weight:600;color:var(--navy-800);text-decoration:underline;text-underline-offset:3px}
+main a.v-card{text-decoration:none;transform:none!important}
+main .v-pairs{gap:0 clamp(24px,3vw,40px)}main .v-pairs>div{border-top:1px solid var(--rule);padding-block:16px 20px}
+main .v-seg__list{column-gap:clamp(24px,3vw,40px)}main .v-seg__list div{border-color:var(--rule);padding-block:14px 16px}
+main .v-feature{border:0;border-radius:0;padding:0;background:none}
+main .v-feature .v-device img,main .v-monitor figure img{border-radius:14px}
+/* who it is for */
+main .v-seg{border:0;border-radius:0;border-top:1px solid var(--rule);background:none;padding:clamp(28px,4vw,48px) 0}
+main .v-seg .v-h3{font-size:clamp(1.7rem,1.4rem + 1.2vw,2.3rem)!important}
+main .v-seg>div:first-child p:not(:first-child){font-size:1.12rem;line-height:1.6;color:var(--body)}
+main :is(.v-seg,.v-stack)>.v-tag,main .v-seg>div:first-child>.v-tag{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;color:#8F4300!important;font-weight:600;font-size:1.05rem!important;width:max-content}
+main .v-role{background:var(--navy-800);border:0;border-radius:16px}main .v-role b{color:#fff;font-size:1.2rem}main .v-role span{color:#D3DDF5}
+/* labels in the navy opening: plain text, not pills */
+main :is(.v-prodhero,.v-tollhero) .v-tag{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;color:#FFB066!important;font-weight:600;font-size:1.08rem!important}
+main :is(.v-prodhero,.v-tollhero) .v-tag+.v-tag{margin-left:14px}
+/* driver monitoring panel */
+main .v-monitor{background:var(--soft);color:var(--ink);border-radius:0;box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax);padding:clamp(40px,6vw,80px) 0}
+main .v-monitor .v-h2{color:var(--ink)}main .v-monitor .v-muted,main .v-monitor .k-figcap{color:var(--body)}main .v-monitor .v-eyebrow{color:#8F4300!important}
+main .v-sec:has(.v-monitor)+.v-dark{background:#fff!important;margin-top:0!important}
+/* questions */
+main .kb-faq{gap:0;max-width:none;border-bottom:1px solid var(--rule)}
+main .kb-faq__item{border-left:0;border-top:1px solid var(--rule);padding:18px 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:6px 48px}
+main .kb-faq h3{font:600 1.18rem/1.4 var(--font-sans)!important;letter-spacing:0!important;color:var(--ink)}main .kb-faq p{font-size:1.08rem;color:var(--body)}
+/* steps */
+html body main .step__num{background:var(--orange)!important;color:#000B2E!important;border-radius:999px 999px 5px 5px!important;box-shadow:none!important;width:46px;height:54px;font:700 1.5rem/1 var(--font-serif)!important}
+html body main .step{border-top:1px solid var(--rule);padding-top:22px}html body main .step h3{font:700 clamp(1.3rem,1.2rem + .4vw,1.5rem)/1.2 var(--font-serif)!important}
+html body main .step p{color:var(--body);font-size:1.08rem}
+main .v-stages>div{box-shadow:none}
+/* section headings line up: heading, then its one line under it */
+main .v-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:clamp(1.6rem,3vw,2.5rem)}main .v-head>p,html body main .section-head p{max-width:60ch;font-size:1.13rem;color:var(--body)}
+/* closing band, edge to edge like the homepage */
+main .v-sec:has(>.v-wrap>.v-cta){background:var(--navy-800);padding-block:clamp(3.25rem,6vw,5.5rem)!important;margin-top:clamp(3.25rem,6vw,5.5rem)}
+main .v-cta{border-radius:0!important;padding:0!important;box-shadow:none!important}
+main .v-cta h2{font-size:clamp(2.1rem,1.3rem + 2.8vw,3.4rem)!important;line-height:1.05!important;max-width:14em}
+/* forms */
+html body main form .btn,.v-formcard .btn{background:var(--orange)!important;color:#000B2E!important;min-height:56px;font-weight:600}
+html body main section.enquire{background:#fff!important}
+html body main .art--row img{box-shadow:none!important;border-radius:14px}
+html body main .on-dark .caps{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none}html body main .on-dark .caps li{border-color:var(--rule);padding-inline:0}html body main .on-dark .caps b,html body main .on-dark .caps li{color:var(--ink)}
+main .v-social__card{background:#fff!important;border:1px solid var(--rule)!important;color:var(--ink)!important;box-shadow:none!important}main .v-social__card *{color:var(--ink)!important}main .v-social__title{color:#8F4300!important}
+@media (max-width:700px){main .v-hair,main .v-pairs,main .v-seg__list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 20px}main .v-seg__list div,main .v-hair>div{padding-block:12px 14px!important}main .v-seg{gap:14px}
+main .v-role{height:300px}main .v-grid--4:has(.v-role){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}main .v-role{padding:16px 14px 0}
+html body main .grid-item,main .v-card{padding:14px 0 18px!important}}
+main .v-mid .v-stat__n,main .v-mid .v-hair .v-stat__n{color:var(--navy-800)!important}
+main .v-prodhero .v-tag[style],main .v-prodhero .v-tag[class]{background:none!important;box-shadow:none!important;color:#FFB066!important}
+.v-foot .v-wrap,.v-nav .v-wrap,.v-nav__in{max-width:1200px;padding-inline:clamp(20px,4vw,32px)}
+html body main section.mid:not(.phero) .v-social__title,html body main section.mid:not(.phero) p{color:var(--body)!important;text-transform:none;letter-spacing:0}
+main .v-social__ic{background:var(--soft)!important}main .v-social__ic svg{fill:var(--navy-800)!important;color:var(--navy-800)!important}
+@media (min-width:760px){html body main .on-dark .grid-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.v-prodhero .v-row{gap:28px}}
+main .wrap{box-sizing:border-box}
+html body .eyebrow--dark{color:#FFB066!important}
+html body main .on-dark .caps li{padding-inline:0!important}
+main .kb-grid{gap:0 clamp(24px,4vw,48px)!important}
+html body main .kb-card a{background:none!important;border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important;padding:20px 0 26px!important;transform:none!important}
+main .kb-card h3{font:700 clamp(1.3rem,1.2rem + .4vw,1.5rem)/1.2 var(--font-serif)!important}main .kb-card p{font-size:1.08rem;color:var(--body)}main .kb-card a:hover h3{text-decoration:underline;text-underline-offset:4px}
+main .eyebrow--dark::before,main .eyebrow--dark::after{display:none}
