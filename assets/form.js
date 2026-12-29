@@ -36,7 +36,8 @@
   function collect(form) {
     var out = {};
     Array.prototype.forEach.call(form.elements, function (f) {
-      if (!f.name || f.name === 'website' || f.type === 'submit') return;
+      if (!f.name || f.name === 'website' || f.type === 'submit' || f.matches(':disabled')) return;
+      if (f.type === 'radio' && !f.checked) return;
       if (f.type === 'checkbox') { out[f.name] = f.checked ? 'Yes' : 'No'; return; }
       var v = (f.value || '').trim();
       if (v) out[f.name] = v;
@@ -51,12 +52,46 @@
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
+  /* On a phone, move the help button away while a form is on screen. */
+  if ('IntersectionObserver' in window) {
+    var seen = [];
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        var i = seen.indexOf(x.target);
+        if (x.isIntersecting && i < 0) seen.push(x.target);
+        if (!x.isIntersecting && i > -1) seen.splice(i, 1);
+      });
+      document.documentElement.classList.toggle('k-form-on', seen.length > 0);
+    }, { rootMargin: '-35% 0px 0px 0px' });
+    Array.prototype.forEach.call(forms, function (f) { io.observe(f); });
+  }
+
   Array.prototype.forEach.call(forms, function (form) {
     var box = form.querySelector('.form-status');
     var btn = form.querySelector('button[type="submit"]');
     var endpoint = (form.getAttribute('data-endpoint') || '').trim();
     var subject = form.getAttribute('data-subject') || 'KAARVAN website';
     var label = btn ? btn.textContent : 'Send';
+
+    /* "Talk to KAARVAN": one form for everything. The choice sets the extra
+       FASTag fields and the email subject. ?for=gps in the link picks it. */
+    function sync() {
+      var r = form.querySelector('input[name="need"]:checked');
+      var k = r ? r.getAttribute('data-for') : '';
+      Array.prototype.forEach.call(form.querySelectorAll('[data-extra]'), function (x) {
+        x.disabled = x.hidden = x.getAttribute('data-extra') !== k;
+      });
+      if (form.elements.number_of_vehicles) form.elements.number_of_vehicles.required = k !== 'other';
+      subject = r && k !== 'other' ? r.value + ' enquiry' : 'KAARVAN enquiry';
+    }
+    if (form.hasAttribute('data-talk')) {
+      var m = /[?&]for=([a-z-]+)/.exec(location.search);
+      var pick = m && form.querySelector('input[data-for="' + m[1] + '"]');
+      if (pick) pick.defaultChecked = pick.checked = true;
+      form.addEventListener('change', sync);
+      form.addEventListener('reset', function () { setTimeout(sync, 0); });
+      sync();
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -116,7 +151,7 @@
 // LUMA AI chat: loads the conversational assistant into the LUMA panel on every page.
 (function () {
   var s = document.createElement("script");
-  s.src = "/assets/luma-chat.js";
+  s.src = "/assets/luma-chat.js?v=20261229d";
   s.defer = true;
   document.head.appendChild(s);
 })();

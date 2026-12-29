@@ -75,16 +75,15 @@ window.KaarvanLeadConfig = window.KaarvanLeadConfig || {
     var lc = document.createElement("style");
     lc.textContent = ".luma__panel{display:flex;flex-direction:column;max-height:min(560px,calc(100vh - 120px))}" +
       ".luma__body{overflow-y:auto;flex:1 1 auto;min-height:120px}" +
-      ".luma__body .kv-m{font-size:14px}.luma__cta,.luma__alt{flex:none}" +
+      ".luma__body .kv-m{font-size:14px}.luma__pick{flex:none}" +
       "#kv-opts,#kv-form{flex:none}#kv-form{border-top:0;padding:8px 14px}#kv-opts{padding:6px 14px 0}";
     document.head.appendChild(lc);
     log = lumaBody; // LUMA's own greeting bubbles stay at the top
     lumaBody.parentNode.insertBefore(opts, lumaBody.nextSibling);
     lumaBody.parentNode.insertBefore(form, opts.nextSibling);
-    var alt = luma.querySelector(".luma__alt"); if (alt) alt.style.display = "none";
     started = true; render(true);
     var tog = document.getElementById("luma-open");
-    if (tog) tog.addEventListener("change", function () { if (tog.checked) setTimeout(function () { input.focus(); log.scrollTop = log.scrollHeight; }, 50); });
+    if (tog) tog.addEventListener("change", function () { if (tog.checked) setTimeout(function () { if (window.innerWidth > 700) input.focus(); log.scrollTop = log.scrollHeight; }, 50); });
   } else {
     [head, log, opts, form, foot].forEach(function (n) { box.appendChild(n); });
     document.body.appendChild(btn); document.body.appendChild(box);
