@@ -275,7 +275,7 @@ main .eyebrow--dark::before,main .eyebrow--dark::after{display:none}
 /* Talk to KAARVAN: one name, one form */
 .k-talkbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 1.05rem;border-radius:10px;font-weight:600;font-size:1rem;white-space:nowrap;text-decoration:none;color:var(--navy-800);box-shadow:inset 0 0 0 1.5px var(--navy-800)}
 .k-talkbtn:hover{background:var(--soft)}
-@media (max-width:1240px){.v-nav__links{display:none}.v-menu{display:block}.v-nav__acts{margin-left:auto}}
+@media (max-width:1060px){.v-nav__links{display:none}.v-menu{display:block}.v-nav__acts{margin-left:auto}}
 @media (max-width:700px){.k-talkbtn{display:none}}
 .k-talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"head form" "list form";grid-template-rows:auto 1fr;gap:2rem clamp(2rem,5vw,4.5rem)}
 .k-talk__head{grid-area:head;display:grid;gap:1.1rem;align-content:start}.k-talk__head>*{margin:0}
@@ -301,3 +301,7 @@ html body form .k-pick{position:relative;display:inline-flex;margin:0;cursor:poi
 @media (prefers-reduced-motion:reduce){.luma{transition:none!important}}
 @media (max-width:560px){.k-picks>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.k-pick span{width:100%;justify-content:center;padding:0 .4rem;text-align:center}}
 .luma__body{align-content:start}
+
+/* Form could not be sent: WhatsApp backup */
+.form-status{grid-column:1/-1}.form-status.is-error>span{display:block}
+html body .form-status .form-wa{display:inline-flex;margin:.9rem 0 .7rem;text-decoration:none}
