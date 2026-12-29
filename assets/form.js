@@ -45,6 +45,15 @@
     return out;
   }
 
+  /* Backup when the form service is down: the visitor's own WhatsApp, with
+     what they typed already filled in. Nothing goes until they press send. */
+  function whatsappHref(subject, d) {
+    var text = [subject].concat(Object.keys(d).filter(function (k) { return k !== 'form_type'; }).map(function (k) {
+      return k.replace('fastag', 'FASTag').replace(/_/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); }) + ': ' + d[k];
+    })).join('\n');
+    return 'https://wa.me/918808288990?text=' + encodeURIComponent(text);
+  }
+
   function mailtoHref(subject, d) {
     var body = Object.keys(d).map(function (k) {
       return k.replace(/_/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); }) + ': ' + d[k];
@@ -107,7 +116,12 @@
       var body = { _subject: subject + who, _template: 'table', _captcha: 'false' };
       Object.keys(d).forEach(function (k) { body[k] = d[k]; });
 
+      /* Do not leave the visitor waiting on a service that never answers. */
+      var stop = window.AbortController ? new AbortController() : null;
+      var timer = stop && setTimeout(function () { stop.abort(); }, 15000);
+
       fetch(endpoint, {
+        signal: stop ? stop.signal : undefined,
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(body)
@@ -134,13 +148,17 @@
           form.reset();
         })
         .catch(function () {
+          count('enquiry_not_sent', { lead_type: subject });
+          var mail = el('span', {}, 'or email ');
+          mail.appendChild(el('a', { href: mailtoHref(subject + who, d) }, EMAIL));
           show(box, 'error', [
-            'We could not send it. Nothing you typed has been lost. Please try again, or write to ',
-            el('a', { href: 'mailto:' + EMAIL }, EMAIL),
-            '.'
+            el('span', {}, 'We could not send it just now. Your details are safe on this page. Send them to us on WhatsApp instead.'),
+            el('a', { 'class': 'btn form-wa', href: whatsappHref(subject, d), target: '_blank', rel: 'noopener' }, 'Send on WhatsApp'),
+            mail
           ]);
         })
         .then(function () {
+          clearTimeout(timer);
           if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = label; }
         });
     });
