@@ -1,5 +1,6 @@
 /* KAARVAN forms.
-   Every form carries data-endpoint (FormSubmit AJAX) and a mailto: action as
+   Every form carries data-endpoint (KAARVAN's own Google script, which saves the
+   enquiry in a Google Sheet and emails it) and a mailto: action as
    the no-JavaScript fallback. We post JSON, keep the visitor on the page, and
    never clear what they typed unless it actually went. */
 (function () {
@@ -113,17 +114,17 @@
       if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Sending…'; }
       show(box, 'info', ['Sending…']);
 
-      var body = { _subject: subject + who, _template: 'table', _captcha: 'false' };
+      var body = { _subject: subject + who };
       Object.keys(d).forEach(function (k) { body[k] = d[k]; });
 
       /* Do not leave the visitor waiting on a service that never answers. */
       var stop = window.AbortController ? new AbortController() : null;
-      var timer = stop && setTimeout(function () { stop.abort(); }, 15000);
+      var timer = stop && setTimeout(function () { stop.abort(); }, 20000);
 
       fetch(endpoint, {
         signal: stop ? stop.signal : undefined,
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },  // plain text, so Google Apps Script needs no CORS preflight
         body: JSON.stringify(body)
       })
         .then(function (r) {
@@ -132,17 +133,6 @@
         })
         .then(function (res) {
           if (!res || (res.success !== true && res.success !== 'true')) throw new Error('not accepted');
-          if (/activat|confirm/i.test(String(res.message || ''))) {
-            show(box, 'info', [
-              el('strong', {}, 'Not delivered yet. '),
-              'The form service is waiting for the inbox to be confirmed. Please write to ',
-              el('a', { href: 'mailto:' + EMAIL }, EMAIL),
-              ', or ',
-              el('a', { href: mailtoHref(subject + who, d) }, 'open an email with your details filled in'),
-              '.'
-            ]);
-            return;
-          }
           count('generate_lead', { lead_type: subject });
           show(box, 'success', ['Thank you. This has reached the KAARVAN team and we will come back to you.']);
           form.reset();
