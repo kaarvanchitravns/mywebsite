@@ -3,6 +3,17 @@
    the no-JavaScript fallback. We post JSON, keep the visitor on the page, and
    never clear what they typed unless it actually went. */
 (function () {
+  /* Counts for Google Analytics: which buttons work. Never anything a visitor typed. */
+  function count(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (/^https:\/\/wa\.me\//.test(a.href)) count('whatsapp_click');
+    else if (/^https:\/\/app\.kaarvan\.in\/login/.test(a.href)) count('trial_click', { button: a.textContent.trim().slice(0, 40) });
+  });
+
   var EMAIL = 'sales@kaarvan.in';
   var forms = document.querySelectorAll('form[data-endpoint]');
   if (!forms.length) return;
@@ -83,6 +94,7 @@
             ]);
             return;
           }
+          count('generate_lead', { lead_type: subject });
           show(box, 'success', ['Thank you. This has reached the KAARVAN team and we will come back to you.']);
           form.reset();
         })
