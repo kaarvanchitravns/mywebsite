@@ -957,7 +957,7 @@ body{background:#FFFFFF}
   box-shadow:0 1px 1px rgba(11,16,38,.04), 0 10px 26px -16px rgba(11,16,38,.3);
   transition:transform .18s ease, box-shadow .18s ease}
 .kb-card a:hover{transform:translateY(-3px); box-shadow:0 2px 3px rgba(11,16,38,.05), 0 24px 44px -20px rgba(11,16,38,.34)}
-.kb-card h3{color:var(--navy-900); font-size:1.2rem; line-height:1.25; margin:0 0 .55rem}
+.kb-card h2{color:var(--navy-900); font-weight:500; letter-spacing:-.006em; font-size:1.2rem; line-height:1.25; margin:0 0 .55rem}
 .kb-card p{color:var(--muted-light); margin:0 0 1.1rem; font-size:.97rem; line-height:1.55}
 .kb-card__meta{margin-top:auto; font-size:.86rem; color:var(--navy-800); font-weight:500}
 .kb-ask{margin-top:clamp(1.75rem,3vw,2.5rem); color:var(--muted-light)}

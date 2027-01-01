@@ -260,7 +260,7 @@ html body .eyebrow--dark{color:#FFB066!important}
 html body main .on-dark .caps li{padding-inline:0!important}
 main .kb-grid{gap:0 clamp(24px,4vw,48px)!important}
 html body main .kb-card a{background:none!important;border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important;padding:20px 0 26px!important;transform:none!important}
-main .kb-card h3{font:700 clamp(1.3rem,1.2rem + .4vw,1.5rem)/1.2 var(--font-serif)!important}main .kb-card p{font-size:1.08rem;color:var(--body)}main .kb-card a:hover h3{text-decoration:underline;text-underline-offset:4px}
+main .kb-card h2{font:700 clamp(1.3rem,1.2rem + .4vw,1.5rem)/1.2 var(--font-serif)!important}main .kb-card p{font-size:1.08rem;color:var(--body)}main .kb-card a:hover h2{text-decoration:underline;text-underline-offset:4px}
 main .eyebrow--dark::before,main .eyebrow--dark::after{display:none}
 
 /* FASTag: enquiry form beside the heading */
